@@ -19,16 +19,14 @@ public class AdminCategoryController {
     }
 
     @GetMapping
-    public String daftar(@RequestParam(defaultValue = "") String cari,
-                         @RequestParam(defaultValue = "asc") String arah,
-                         @RequestParam(defaultValue = "1") int halaman, Model model) {
+    public String daftar(@RequestParam(defaultValue = "") String cari, @RequestParam(defaultValue = "asc") String arah, @RequestParam(defaultValue = "1") int halaman, Model model) {
         cari = cari.strip();
         arah = "desc".equalsIgnoreCase(arah) ? "desc" : "asc";
         int totalHalaman = repository.halamanKategori(cari);
         halaman = Math.max(1, Math.min(halaman, totalHalaman));
-
         model.addAttribute("kategori", repository.daftarKategori(cari, arah, halaman));
-        // Grafik selalu memakai semua kategori, meski daftar sedang difilter.
+
+        //Pencariannya hanya menyaring daftar, untuk grafik tetap menghitung semua resep.
         model.addAttribute("statistik", repository.statistikKategori());
         model.addAttribute("cari", cari);
         model.addAttribute("arah", arah);
@@ -39,7 +37,7 @@ public class AdminCategoryController {
 
     @PostMapping("/tambah")
     public String tambah(@RequestParam(defaultValue = "") String nama, RedirectAttributes pesan) {
-        // Rapikan spasi sebelum memeriksa panjang dan mencari duplikat.
+        //Mengabaikan spasi di awal dan akhir nama kategori.
         nama = nama.strip();
         if (nama.isEmpty() || nama.codePointCount(0, nama.length()) > 50) {
             pesan.addFlashAttribute("gagal", "Nama kategori harus berisi 1 sampai 50 karakter.");

@@ -10,11 +10,7 @@ import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 import static java.nio.file.StandardOpenOption.CREATE;
 import static java.nio.file.StandardOpenOption.WRITE;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -23,10 +19,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 public class AdminRepository {
     private static final int PER_HALAMAN = 2;
-    private static final String PENGGUNA = " FROM users WHERE strpos(lower(username), lower(?)) > 0"
-            + " OR strpos(lower(full_name), lower(?)) > 0";
+    private static final String PENGGUNA = " FROM users WHERE strpos(lower(username), lower(?)) > 0" + " OR strpos(lower(full_name), lower(?)) > 0";
     private static final String KATEGORI = " FROM categories WHERE strpos(lower(name), lower(?)) > 0";
-    private static final Logger LOG = LoggerFactory.getLogger(AdminRepository.class);
     private final JdbcTemplate jdbc;
     private final Path folderFoto;
     private final Path folderPenanda;
@@ -35,11 +29,12 @@ public class AdminRepository {
         this.jdbc = jdbc;
         folderFoto = Path.of(lokasi).toAbsolutePath().normalize();
         folderPenanda = folderFoto.resolveSibling("." + folderFoto.getFileName() + "-hapus");
+        bersihkanFoto();
     }
 
     public boolean adalahAdmin(int idusr) {
-        String sql = "SELECT EXISTS (SELECT 1 FROM users WHERE idusr = ? AND role = 'ADMIN')";
-        return Boolean.TRUE.equals(jdbc.queryForObject(sql, Boolean.class, idusr));
+        String sql = "SELECT COUNT(*) FROM users WHERE idusr = ? AND role = 'ADMIN'";
+        return jdbc.queryForObject(sql, Integer.class, idusr) == 1;
     }
 
     public int halamanPengguna(String cari) {
@@ -52,11 +47,11 @@ public class AdminRepository {
 
     private int jumlahHalaman(String sumber, Object... kataKunci) {
         int jumlah = jdbc.queryForObject("SELECT COUNT(*)" + sumber, Integer.class, kataKunci);
-        return jumlah == 0 ? 1 : 1 + (jumlah - 1) / PER_HALAMAN;
+        return Math.max(1, (int) Math.ceil((double) jumlah / PER_HALAMAN));
     }
 
     public List<Map<String, Object>> daftarPengguna(String cari, String urut, String arah, int halaman) {
-        // ORDER BY hanya boleh memakai dua kolom yang tersedia di form.
+        //Memilih nama kolom dari dua pilihan di form. Kata pencarian tetap memakai parameter.
         String kolom = "full_name".equals(urut) ? "full_name" : "username";
         String sql = "SELECT idusr, username, full_name, role" + PENGGUNA
                 + " ORDER BY lower(" + kolom + ") " + arahSql(arah) + ", idusr LIMIT ? OFFSET ?";
@@ -75,7 +70,7 @@ public class AdminRepository {
 
     @Transactional
     public boolean tambahKategori(String nama) {
-        // Contoh : Jika dua Admin yang bersamaan menambah “Pedas” dan “pedas” tetap menghasilkan satu kategori.
+        //Menunggu transaksi lain agar, Contoh : “Pedas” dan “pedas” tidak masuk bersamaan.
         jdbc.execute("LOCK TABLE categories IN SHARE ROW EXCLUSIVE MODE");
         String sql = """
                 INSERT INTO categories (name)
@@ -85,12 +80,12 @@ public class AdminRepository {
     }
 
     public boolean hapusKategori(int idcat) {
-        // Foreign key melepas kategori dari resep saat kategori dihapus.
+        //Foreign key melepas kategori dari resep saat kategori dihapus.
         return jdbc.update("DELETE FROM categories WHERE idcat = ?", idcat) == 1;
     }
 
     public List<Map<String, Object>> statistikKategori() {
-        // LEFT JOIN ikut menampilkan kategori yang jumlah resepnya masih nol.
+        //Lef Join ikut menampilkan kategori yang jumlah resepnya masih nol.
         return jdbc.queryForList("""
                 SELECT c.name, COUNT(rc.idrec) AS jumlah
                 FROM categories c LEFT JOIN recipes_categories rc ON rc.idcat = c.idcat
@@ -104,7 +99,7 @@ public class AdminRepository {
         if (jdbc.queryForList(akun, Integer.class, idusr).isEmpty()) {
             return false;
         }
-        // Catat nama foto selagi baris resep masih ada. CASCADE akan menghapus resepnya.
+        //Mengambil nama file sebelum cascade menghapus resep pengguna
         String sql = "SELECT photo_path FROM recipes WHERE idusr = ? AND photo_path IS NOT NULL FOR UPDATE";
         for (String path : jdbc.queryForList(sql, String.class, idusr)) {
             if (!path.isBlank()) {
@@ -127,7 +122,7 @@ public class AdminRepository {
         }
         if (adaFoto(nama)) {
             Files.createDirectories(folderPenanda);
-            // Simpan nama file agar penghapusan bisa dilanjutkan setelah commit.
+            //Nama file penanda sama dengan nama foto yang akan dihapus
             Files.writeString(folderPenanda.resolve(nama), "", CREATE, WRITE, NOFOLLOW_LINKS);
         }
     }
@@ -141,7 +136,7 @@ public class AdminRepository {
     private boolean adaFoto(String nama) throws IOException {
         Path foto = folderFoto.resolve(nama);
         if (Files.notExists(foto, NOFOLLOW_LINKS)) {
-            return false; // Data dummy bisa berisi path saja.
+            return false;
         }
         if (!Files.isRegularFile(foto, NOFOLLOW_LINKS)) {
             throw new IOException("Path foto harus mengarah ke file biasa.");
@@ -149,35 +144,30 @@ public class AdminRepository {
         return true;
     }
 
-    public boolean bersihkanFoto() {
+    public synchronized boolean bersihkanFoto() {
         if (Files.notExists(folderPenanda, NOFOLLOW_LINKS)) {
             return true;
         }
         try {
             periksaFolder();
+            String sql = "SELECT COUNT(*) FROM recipes WHERE photo_path = ?";
             try (DirectoryStream<Path> daftar = Files.newDirectoryStream(folderPenanda)) {
                 for (Path penanda : daftar) {
                     String nama = penanda.getFileName().toString();
-                    String sql = "SELECT EXISTS (SELECT 1 FROM recipes WHERE photo_path = ?)";
-                    // Kadang dua resep memakai file yang sama.
-                    if (!Boolean.TRUE.equals(jdbc.queryForObject(sql, Boolean.class, "uploads/" + nama))) {
-                        if (adaFoto(nama)) {
-                            Files.deleteIfExists(folderFoto.resolve(nama));
-                        }
-                        Files.deleteIfExists(penanda);
+                    int pemakai = jdbc.queryForObject(sql, Integer.class, "uploads/" + nama);
+                    if (pemakai > 0) {
+                        continue; //Jika ada resep lain yang masih memakai foto ini
                     }
+                    if (adaFoto(nama)) {
+                        Files.deleteIfExists(folderFoto.resolve(nama));
+                    }
+                    Files.deleteIfExists(penanda);
                 }
             }
             return true;
         } catch (IOException | DataAccessException e) {
-            LOG.warn("Sebagian foto masih menunggu dihapus.", e);
+            System.err.println("Penghapusan foto tertunda: " + e.getMessage());
             return false;
         }
-    }
-
-    // Kalau aplikasi berhenti sesudah commit, lanjutkan dari penanda yang tersisa.
-    @EventListener(ApplicationReadyEvent.class)
-    public void lanjutkanHapusFoto() {
-        bersihkanFoto();
     }
 }
