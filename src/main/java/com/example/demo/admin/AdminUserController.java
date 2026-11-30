@@ -45,7 +45,7 @@ public class AdminUserController {
         model.addAttribute("arah", arah);
         model.addAttribute("halaman", halaman);
         model.addAttribute("totalHalaman", totalHalaman);
-        return "admin/users";
+        return "admin/admin";    
     }
 
     @PostMapping("/{idusr}/hapus")
