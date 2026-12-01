@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamabah resep baru</title>
+</head>
+<body>
+    <main>
+    <h1>Tambah Resep Baru</h1>
+
+    <form id="recipeForm" th:action="@{/recipes/create}" method="post" enctype="multipart/form-data">
+
+        <!--Bagian Judul Resep-->
+        <div>
+            <label for="title">Judul Resep *</label><br>
+            <input type="text" id="title" name="title" maxlength="50" required placeholder="Contoh: Rendang">
+        </div>
+
+        <br>
+
+        <!--Bagian Foto masakan-->
+        <div>
+            <label for="photo">Foto Masakan (JPG/PNG) *</label>
+            <input type="file" id="photo" name="photo" accept="image/jpeg, image/png" required>
+            <!--untuk foto error-->
+            <small id="photoError"></small>
+        </div>
+
+        <br>
+
+        <!--Bgian Deskripsi (singkat)-->
+        <div>
+            <label for="shortDescription">Deskripsi Singkat *</label><br>
+            <!--maks panjang 100 karakter-->
+            <textarea id="shortDescription" name="shortDescription" rows="3" cols="50" maxlength="100" required placeholder="Tulis ringkasan singkat masakan"></textarea>
+
+            <!--penghitung karakter-->
+            <div>
+                <small><span id="charCount">0</span>/100</small>
+            </div>
+        </div>
+
+        <br>
+
+        <!--Bagian Instruksi Memasak-->
+        <div>
+            <label for="instruction">Instruksi Resep *</label><br>
+            <textarea id="instruction" name="instruction" rows="8" cols="50" required placeholder="Tuliskan bahan dan langkah-langkah memasak"></textarea>
+        </div>
+
+        <br>
+
+        <!--Bagian Kategori-->
+        <fieldset>
+            <legend>Pilih Kategori (minimal 1)</legend>
+            
+            <!--kategori dari database-->
+            <div th:if="${categories != null}" th:each="cat : ${categories}">
+                <label>
+                    <input type="checkbox" name="categoryIds" th:value="${cat['idcat']}">
+                    <span th:text="${cat['name']}">Nama Kategori</span>
+                </label>
+            </div>
+
+            <!--contoh kategori masih bisa diubah-->
+            <div th:if="${categories==null}">
+                <label><input type="checkbox" name="categoryIds" value="1"> Nusantara</label><br>
+                <label><input type="checkbox" name="categoryIds" value="2"> Vegetarian</label><br>
+                <label><input type="checkbox" name="categoryIds" value="3"> Cemilan</label>
+                <label><input type="checkbox" name="categoryIds" value="4"> Makanan Berat</label>
+                <label><input type="checkbox" name="categoryIds" value="5"> Asin</label>
+                <label><input type="checkbox" name="categoryIds" value="6"> Manis</label>
+            </div>
+
+            <small id="categoryError"></small>
+        </fieldset>
+
+        <br>
+
+        <div>
+            <button type="submit">Simpan Resep</button>
+            <a th:href="@{/recipes}">Batal</a>
+        </div>
+    </form>
+    </main>
+</body>
+</html>
