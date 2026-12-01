@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<!--
+  LAYOUT BERSAMA (milik Clark). Cara pakai di halaman mana pun:
+
+  <head th:replace="~{fragments/layout :: head('Judul Halaman')}"></head>
+  <body>
+  <header th:replace="~{fragments/layout :: navbar}"></header>
+  <main class="container">
+    <div th:replace="~{fragments/layout :: notification}"></div>
+    ... isi halaman ...
+  </main>
+  <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </body>
+
+  Notifikasi memakai nama atribut yang sama dengan milik Ken: "sukses" dan "gagal".
+  Di controller: redirectAttributes.addFlashAttribute("sukses", "Pesan").
+-->
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' | RecipeShare'">RecipeShare</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <script th:src="@{/js/ui.js}" defer></script>
+</head>
+<body>
+
+<header class="site-header" th:fragment="navbar">
+  <div class="container nav">
+    <a class="brand" th:href="@{/}">Recipe<span>Share</span></a>
+    <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav-menu" aria-label="Navigasi utama">
+      <a th:href="@{/}">Beranda</a>
+      <a th:href="@{/recipes}">Resep</a>
+
+      <!-- Di proyek ini session "loggedInUser" berisi Integer (idusr), jadi tidak bisa dipakai untuk membaca role. -->
+      <th:block th:if="${session.loggedInUser != null}">
+        <a th:href="@{/recipes/create}">Tambah Resep</a>
+        <!-- ASUMSI: Bryan juga menyimpan role di session dengan nama "role" (nilai "ADMIN"/"USER").
+             Jika tidak, hapus blok admin ini atau minta Bryan menambahkannya saat login. -->
+        <th:block th:if="${session.role == 'ADMIN'}">
+          <a th:href="@{/admin/users}">Pengguna</a>
+          <a th:href="@{/admin/categories}">Kategori</a>
+        </th:block>
+        <a th:href="@{/logout}">Keluar</a>
+      </th:block>
+      <th:block th:unless="${session.loggedInUser != null}">
+        <a th:href="@{/login}">Masuk</a>
+        <a class="btn btn-primary btn-sm" th:href="@{/register}">Daftar</a>
+      </th:block>
+    </nav>
+  </div>
+</header>
+
+<div th:fragment="notification">
+  <div class="alert alert-success" role="status" th:if="${sukses != null}">
+    <span th:text="${sukses}"></span>
+    <button type="button" class="alert-close" aria-label="Tutup">&times;</button>
+  </div>
+  <div class="alert alert-error" role="alert" th:if="${gagal != null}">
+    <span th:text="${gagal}"></span>
+    <button type="button" class="alert-close" aria-label="Tutup">&times;</button>
+  </div>
+</div>
+
+<footer class="site-footer" th:fragment="footer">
+  <div class="container">
+    <p>&copy; 2026 RecipeShare. Tugas Besar PBW Ganjil 2026/2027.</p>
+  </div>
+</footer>
+
+</body>
+</html>
