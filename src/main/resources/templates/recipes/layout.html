@@ -1,21 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-<!--
-  LAYOUT BERSAMA (milik Clark). Cara pakai di halaman mana pun:
 
-  <head th:replace="~{fragments/layout :: head('Judul Halaman')}"></head>
-  <body>
-  <header th:replace="~{fragments/layout :: navbar}"></header>
-  <main class="container">
-    <div th:replace="~{fragments/layout :: notification}"></div>
-    ... isi halaman ...
-  </main>
-  <footer th:replace="~{fragments/layout :: footer}"></footer>
-  </body>
-
-  Notifikasi memakai nama atribut yang sama dengan milik Ken: "sukses" dan "gagal".
-  Di controller: redirectAttributes.addFlashAttribute("sukses", "Pesan").
--->
 <head th:fragment="head(title)">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,12 +17,8 @@
     <nav class="nav-menu" aria-label="Navigasi utama">
       <a th:href="@{/}">Beranda</a>
       <a th:href="@{/recipes}">Resep</a>
-
-      <!-- Di proyek ini session "loggedInUser" berisi Integer (idusr), jadi tidak bisa dipakai untuk membaca role. -->
       <th:block th:if="${session.loggedInUser != null}">
         <a th:href="@{/recipes/create}">Tambah Resep</a>
-        <!-- ASUMSI: Bryan juga menyimpan role di session dengan nama "role" (nilai "ADMIN"/"USER").
-             Jika tidak, hapus blok admin ini atau minta Bryan menambahkannya saat login. -->
         <th:block th:if="${session.role == 'ADMIN'}">
           <a th:href="@{/admin/users}">Pengguna</a>
           <a th:href="@{/admin/categories}">Kategori</a>
