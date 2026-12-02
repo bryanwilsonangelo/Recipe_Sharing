@@ -9,8 +9,6 @@
 
   <h1>Daftar Resep</h1>
 
-  <!-- Form GET: setiap pencarian/filter jadi URL biasa (bisa di-bookmark, tombol Back berfungsi).
-       Tidak ada parameter "page", jadi otomatis kembali ke halaman 1. -->
   <form class="filter-panel" method="get" th:action="@{/recipes}">
     <div class="filter-row">
       <div class="form-group grow">
@@ -51,8 +49,6 @@
 
   <div class="card-grid" th:unless="${recipes.isEmpty()}">
     <article class="recipe-card" th:each="r : ${recipes}">
-      <!-- photo_path di database sudah memuat "uploads/", contoh "uploads/nasgor.jpg",
-           jadi URL-nya cukup "/" + photo_path. Abram harus menyajikan folder uploads di /uploads/** -->
       <img th:if="${r.photoPath() != null and !r.photoPath().isBlank()}"
            th:src="@{|/${r.photoPath()}|}" th:alt="${r.title()}" loading="lazy">
       <div class="recipe-card-noimg"
@@ -80,7 +76,6 @@
     <a class="btn btn-outline" th:href="@{/recipes}">Tampilkan semua resep</a>
   </div>
 
-  <!-- Setiap link membawa serta q, categoryIds, dan sort supaya filter tidak hilang saat pindah halaman -->
   <nav class="pagination" aria-label="Navigasi halaman" th:if="${totalPages > 1}">
     <a th:if="${page > 1}"
        th:href="@{/recipes(q=${q},categoryIds=${selectedIds},sort=${sort},page=${page - 1})}">&laquo; Sebelumnya</a>
