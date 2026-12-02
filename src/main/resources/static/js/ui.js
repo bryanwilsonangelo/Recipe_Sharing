@@ -1,7 +1,4 @@
-// JS kecil untuk komponen UI bersama (Vanilla JS): menu mobile, notifikasi, dan modal.
-
 document.addEventListener("DOMContentLoaded", () => {
-  // ---- Menu navigasi di layar kecil ----
   const toggle = document.querySelector(".nav-toggle");
   const menu = document.querySelector(".nav-menu");
   if (toggle && menu) {
@@ -11,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ---- Notifikasi: tombol tutup, dan notifikasi sukses hilang sendiri setelah 5 detik ----
+  //notifikasi
   document.querySelectorAll(".alert .alert-close").forEach((btn) => {
     btn.addEventListener("click", () => btn.closest(".alert").remove());
   });
@@ -19,9 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => alertEl.remove(), 5000);
   });
 
-  // ---- Modal ----
-  // Pemakaian: <button data-modal-open="id-modal" data-action="/url/hapus/5">Hapus</button>
-  // Jika modal punya <form>, atribut action-nya diisi dari data-action tombol.
+
   let lastTrigger = null;
 
   function openModal(id, trigger) {
