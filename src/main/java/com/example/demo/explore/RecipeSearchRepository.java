@@ -19,14 +19,14 @@ public class RecipeSearchRepository {
         this.jdbc = jdbc;
     }
 
-    //Potongan SQL beserta nilai yang akan mengisi tanda tanya (?)
+    //filtering
     private record Filter(String sql, List<Object> args) {}
 
     private Filter buildFilter(String keyword, List<Integer> categoryIds) {
         StringBuilder sql = new StringBuilder(" WHERE 1=1");
         List<Object> args = new ArrayList<>();
 
-        //pencarian teks pada judul / deskripsi singkat.
+        //pencarian teks pada judul atau sbh deskripsi singkat.
         if (keyword != null && !keyword.isBlank()) {
             sql.append(" AND (r.title ILIKE ? OR r.short_description ILIKE ?)");
             String pattern = "%" + escapeLike(keyword.trim()) + "%";
@@ -34,8 +34,8 @@ public class RecipeSearchRepository {
             args.add(pattern);
         }
 
-        // Filter kategori dengan logika > resep harus punya semua kategori yang dipilih.
-        // hanya memilih resep yang jumlah kategori cocoknya sama dengan jumlah yang dipilih.
+        //resep harus punya semua kategori yang dipilih(filtering)
+        //hanya memilih resep yang jumlah kategori cocoknya sama dengan jumlah yang dipilih.
         if (categoryIds != null && !categoryIds.isEmpty()) {
             String marks = String.join(",", Collections.nCopies(categoryIds.size(), "?"));
             sql.append(" AND r.idrec IN (")
@@ -97,13 +97,13 @@ public class RecipeSearchRepository {
         return total == null ? 0 : total;
     }
 
-    //menampilkan semua kategori untuk checkbox
+    //menampilkan semua kategori untk checkbox
     public List<CategoryTag> findAllCategories() {
         return jdbc.query("SELECT idcat, name FROM categories ORDER BY lower(name), idcat",
                 (rs, i) -> new CategoryTag(rs.getInt("idcat"), rs.getString("name")));
     }
 
-    //mengisi kategori untuk semua resep di halaman ini dengan hanya menggunaka 1 query
+    //mengisi kategori untk semua resep pd halaman ini
     private void attachCategories(List<RecipeCard> recipes) {
         Map<Integer, RecipeCard> byId = new HashMap<>();
         for (RecipeCard r : recipes) {

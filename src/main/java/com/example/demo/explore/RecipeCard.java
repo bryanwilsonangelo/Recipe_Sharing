@@ -1,17 +1,14 @@
 package com.example.demo.explore;
 
 import java.time.LocalDateTime;
-import java.util.List
+import java.util.List;
 
 public record RecipeCard(
-        int id,                      
-        String title, 
-        //description boleh dikosongkan              
+        int id,
+        String title,
         String description,
-        //foto path boleh dikosongkan         
-        String photoPath,            
-        String authorName,           
-        LocalDateTime createdAt,     
+        String photoPath,
+        String authorName,
+        LocalDateTime createdAt,
         List<CategoryTag> categories) {
-            
-        }
+}

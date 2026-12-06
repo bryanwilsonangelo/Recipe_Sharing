@@ -55,7 +55,6 @@
            th:unless="${r.photoPath() != null and !r.photoPath().isBlank()}">Tanpa foto</div>
       <div class="recipe-card-body">
         <h3>
-          <!-- ASUMSI: halaman detail ada di /recipes/{id}. Sepakati pemiliknya dengan tim. -->
           <a th:href="@{/recipes/{id}(id=${r.id()})}" th:text="${r.title()}">Judul resep</a>
         </h3>
         <p class="recipe-desc" th:text="${r.description()}">Deskripsi singkat</p>
