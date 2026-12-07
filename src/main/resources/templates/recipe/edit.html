@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html id="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Resep</title>
+</head>
+<body>
+    <p><a th:href="@{/recipes/{id}(id=${recipe['idrec']})}">&larr; Batal &amp; Kembali</a></p>
+    <h1>Edit Resep</h1>
+
+    <p th:if="${error}" th:text="${error}" style="color: red; font-weight: bold;"></p>
+
+    <form th:action="@{/recipes/{id}/edit(id=${recipe['idrec']})}" method="post" enctype="multipart/form-data">
+        <div>
+            <label for="title">Judul Resep:</label><br>
+            <input type="text" id="title" name="title" th:value="${recipe['title']}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Foto Saat Ini:</label><br>
+            <img th:if="${recipe['photo_path'] != null}"
+                 th:src="@{'/' + ${recipe['photo_path']}}"
+                 alt="Foto Resep"
+                 style="width: 200px; height: auto;"><br>
+            <label for="photo">Ganti Foto (opsional, JPG/PNG):</label><br>
+            <input type="file" id="photo" name="photo" accept="image/jpeg,image/png">
+        </div>
+
+        <br>
+
+        <fieldset>
+            <legend>Pilih Kategori (minimal 1)</legend>
+            <div th:each="cat : ${categories}">
+                <label>
+                    <input type="checkbox"
+                           name="categoryIds"
+                           th:value="${cat['idcat']}"
+                           th:checked="${selectedCategories != null and selectedCategories.contains(cat['idcat'])}">
+                    <span th:text="${cat['name']}">Nama Kategori</span>
+                </label>
+            </div>
+        </fieldset>
+
+        <br>
+
+        <div>
+            <label for="shortDescription">Deskripsi Singkat:</label><br>
+            <textarea id="shortDescription" name="shortDescription" rows="3" cols="50" required
+                      th:text="${recipe['short_description']}"></textarea>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="instruction">Langkah Pembuatan:</label><br>
+            <textarea id="instruction" name="instruction" rows="8" cols="50" required
+                      th:text="${recipe['instruction']}"></textarea>
+        </div>
+
+        <br>
+        
+        <button type="submit">Simpan Perubahan</button>
+    </form>
+</body>
+</html>
