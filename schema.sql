@@ -1,6 +1,4 @@
-CREATE DATABASE TubesPBW;
-
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     idusr SERIAL PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     full_name VARCHAR(50) NOT NULL,
@@ -8,12 +6,12 @@ CREATE TABLE users (
     role VARCHAR(20) NOT NULL DEFAULT 'USER'
 );
 
-CREATE TABLE categories (
+CREATE TABLE IF NOT EXISTS categories (
     idcat SERIAL PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE
 );
 
-CREATE TABLE recipes (
+CREATE TABLE IF NOT EXISTS recipes (
     idrec SERIAL PRIMARY KEY,
     title VARCHAR(50) NOT NULL,
     short_description VARCHAR(100),
@@ -26,7 +24,7 @@ CREATE TABLE recipes (
         FOREIGN KEY (idusr) REFERENCES users(idusr) ON DELETE CASCADE
 );
 
-CREATE TABLE recipes_categories (
+CREATE TABLE IF NOT EXISTS recipes_categories (
     idrec INT NOT NULL,
     idcat INT NOT NULL,
     PRIMARY KEY (idrec, idcat),

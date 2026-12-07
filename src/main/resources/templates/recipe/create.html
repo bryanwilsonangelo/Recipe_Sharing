@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,16 +61,6 @@
                     <input type="checkbox" name="categoryIds" th:value="${cat['idcat']}">
                     <span th:text="${cat['name']}">Nama Kategori</span>
                 </label>
-            </div>
-
-            <!--contoh kategori masih bisa diubah-->
-            <div th:if="${categories==null}">
-                <label><input type="checkbox" name="categoryIds" value="1"> Nusantara</label><br>
-                <label><input type="checkbox" name="categoryIds" value="2"> Vegetarian</label><br>
-                <label><input type="checkbox" name="categoryIds" value="3"> Cemilan</label>
-                <label><input type="checkbox" name="categoryIds" value="4"> Makanan Berat</label>
-                <label><input type="checkbox" name="categoryIds" value="5"> Asin</label>
-                <label><input type="checkbox" name="categoryIds" value="6"> Manis</label>
             </div>
 
             <small id="categoryError"></small>
