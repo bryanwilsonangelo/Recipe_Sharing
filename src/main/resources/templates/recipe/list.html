@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html id="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Resep</title>
+</head>
+<body>
+    <h1>Daftar Resep Masakan</h1>
+
+    <p th:if="${success}" th:text="${success}" style="color: green; font-weight: bold;"></p>
+    <p th:if="${error}" th:text="${error}" style="color: red; font-weight: bold;"></p>
+
+    <p><a th:href="@{/recipes/create}">+ Tambah Resep Baru</a></p>
+    <hr>
+
+    <div th:if="${#lists.isEmpty(recipes)}">
+        <p>Belum ada resep yang tersimpan.</p>
+    </div>
+
+    <div th:each="rec : ${recipes}" style="border: 1px solid #ccc; padding: 12px; margin-bottom: 12px;">
+        <img th:if="${rec['photo_path'] != null}"
+             th:src="@{'/' + ${rec['photo_path']}}"
+             alt="Foto Resep"
+             style="width: 200px; height: 140px; object-fit: cover;">
+        <h3 th:text="${rec['title']}">Judul Resep</h3>
+        <p><strong>Kategori:</strong> <span th:text="${rec['categories']}">Kategori</span></p>
+        <p th:text="${rec['short_description']}">Deskripsi singkat</p>
+        <a th:href="@{/recipes/{id}(id=${rec['idrec']})}">Lihat Detail</a>
+    </div>
+</body>
+</html>
