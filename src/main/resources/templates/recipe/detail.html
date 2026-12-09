@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html id="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${recipe['title']}">Detail Resep</title>
+</head>
+<body>
+    <p><a th:href="@{/recipes}">&larr; Kembali ke Daftar Resep</a></p>
+
+    <h1 th:text="${recipe['title']}">Judul Resep</h1>
+    <!--tombol edit / hapus-->
+    <hr>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <a th:href="@{/recipes/{id}/edit(id=${recipe['idrec']})}">Edit Resep</a>
+
+        <form th:action="@{/recipes/{id}/delete(id=${recipe['idrec']})}" method="post"
+              onsubmit="return confirm('Yakin ingin menghapus resep ini?');">
+            <button type="submit" style="color: red;">Hapus Resep</button>
+        </form>
+    </div>
+
+    <p><strong>Kategori:</strong> <span th:text="${recipe['categories']}">Kategori</span></p>
+
+    <img th:if="${recipe['photo_path'] != null}"
+         th:src="@{'/' + ${recipe['photo_path']}}"
+         alt="Foto Resep"
+         style="max-width: 400px; height: auto;">
+
+    <h3>Deskripsi Singkat</h3>
+    <p th:text="${recipe['short_description']}">Deskripsi</p>
+
+    <h3>Langkah Pembuatan</h3>
+    <pre th:text="${recipe['instruction']}" style="font-family: inherit; white-space: pre-wrap;">Instruksi</pre>
+</body>
+</html>
