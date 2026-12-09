@@ -100,12 +100,6 @@ public class RecipeController {
         }
     }
 
-    @GetMapping("/recipes")
-    public String daftarResep(Model model) {
-        model.addAttribute("recipes", recipeRepo.daftarSemuaResep());
-        return "recipe/list";
-    }
-
     @GetMapping("/recipes/{id}")
     public String detailResep(@PathVariable("id") int id, Model model, RedirectAttributes redirectAttributes) {
         Map<String, Object> recipe = recipeRepo.cariResepById(id);
