@@ -35,6 +35,15 @@ public class AuthRepository {
         }
     }
 
+    public User findById(int idusr) {
+        String sql = "SELECT idusr, username, full_name, password, role FROM users WHERE idusr = ?";
+        try {
+            return jdbcTemplate.queryForObject(sql, this::mapRowToUser, idusr);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
+
     public boolean existsByUsername(String username) {
         String sql = "SELECT COUNT(*) FROM users WHERE LOWER(username) = LOWER(?)";
         Integer count = jdbcTemplate.queryForObject(sql, Integer.class, username);

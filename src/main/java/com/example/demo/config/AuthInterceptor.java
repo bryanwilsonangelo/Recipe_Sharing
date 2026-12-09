@@ -3,8 +3,6 @@ package com.example.demo.config;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-import com.example.demo.user.User;
-
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -16,7 +14,9 @@ public class AuthInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String uri = request.getRequestURI();
         HttpSession session = request.getSession(false);
-        User loggedInUser = (session != null) ? (User) session.getAttribute("loggedInUser") : null;
+
+        Integer loggedInUser = (session != null) ? (Integer) session.getAttribute("loggedInUser") : null;
+        String role = (session != null) ? (String) session.getAttribute("loggedInRole") : null;
 
         // 1. Halaman khusus ADMIN
         if (uri.startsWith("/admin")) {
@@ -24,7 +24,7 @@ public class AuthInterceptor implements HandlerInterceptor {
                 response.sendRedirect("/login");
                 return false;
             }
-            if (!"ADMIN".equals(loggedInUser.getRole())) {
+            if (!"ADMIN".equals(role)) {
                 response.sendRedirect("/?error=unauthorized");
                 return false;
             }

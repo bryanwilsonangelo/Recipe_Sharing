@@ -42,7 +42,6 @@ public class AuthController {
         String cleanFullName = fullName == null ? "" : fullName.trim();
         String cleanUsername = username == null ? "" : username.trim();
 
-        // Validasi sisi server sesuai batasan kolom VARCHAR(50) di schema.sql
         if (cleanFullName.isEmpty() || cleanUsername.isEmpty() || password == null || password.isEmpty()) {
             model.addAttribute("error", "Semua kolom wajib diisi.");
             model.addAttribute("fullName", cleanFullName);
@@ -121,7 +120,10 @@ public class AuthController {
             return "auth/login";
         }
 
-        session.setAttribute("loggedInUser", user);
+        // Simpan ID user bertipe int ke session
+        session.setAttribute("loggedInUser", user.getIdusr());
+        session.setAttribute("loggedInRole", user.getRole());
+        session.setAttribute("loggedInFullName", user.getFullName());
 
         if ("ADMIN".equals(user.getRole())) {
             return "redirect:/admin/users";

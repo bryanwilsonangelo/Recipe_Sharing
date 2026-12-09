@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - DapurKita</title>
+    <title>DapurKita - Berbagi Resep Masakan</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -13,39 +13,105 @@
         <ul class="navbar-links">
             <li><a th:href="@{/}">Home</a></li>
             <li><a th:href="@{/recipes}">Jelajah Resep</a></li>
-            <li><a th:href="@{/register}" class="btn-nav-outline">Register</a></li>
+
+            <th:block th:if="${session.loggedInUser == null}">
+                <li><a th:href="@{/login}">Login</a></li>
+                <li><a th:href="@{/register}" class="btn-nav-outline">Register</a></li>
+            </th:block>
+
+            <th:block th:if="${session.loggedInUser != null}">
+                <li><a th:href="@{/recipes/create}">+ Tulis Resep</a></li>
+                <li th:if="${session.loggedInRole == 'ADMIN'}">
+                    <a th:href="@{/admin/users}">Admin Panel</a>
+                </li>
+                <li>
+                    <span class="user-greeting" th:text="'Halo, ' + ${session.loggedInFullName}">Halo, User</span>
+                </li>
+                <li><a th:href="@{/logout}" class="btn-nav-outline">Logout</a></li>
+            </th:block>
         </ul>
     </nav>
 
     <div class="container">
-        <div class="auth-card">
-            <h2>Masuk ke Akun</h2>
-
-            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
-            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
-
-            <form id="loginForm" th:action="@{/login}" method="POST" novalidate>
-                <div class="form-group">
-                    <label for="loginUsername">Username</label>
-                    <input type="text" id="loginUsername" name="username" th:value="${username}" placeholder="Masukkan username">
-                    <span class="field-error" id="loginUsernameError"></span>
-                </div>
-
-                <div class="form-group">
-                    <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword" name="password" placeholder="Masukkan password">
-                    <span class="field-error" id="loginPasswordError"></span>
-                </div>
-
-                <button type="submit" class="btn" style="width: 100%;">Login</button>
-            </form>
-
-            <div class="auth-footer">
-                Belum punya akun? <a th:href="@{/register}">Daftar di sini</a>
-            </div>
+        <div th:if="${param.error != null and param.error[0] == 'unauthorized'}" class="alert alert-error">
+            Akses ditolak: Halaman tersebut hanya dapat diakses oleh Administrator.
         </div>
+
+        <!-- Slideshow Banner -->
+        <div class="slideshow-wrapper">
+            <div class="slide active">
+                <div class="slide-bg slide-1">
+                    <h2>Nasi Goreng Gila & Menu Pedas Favorit</h2>
+                    <p>Jelajahi berbagai resep masakan rumahan hingga hidangan spesial dari komunitas pecinta kuliner.</p>
+                    <a th:href="@{/recipes}" class="btn btn-light">Mulai Jelajah Resep</a>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg slide-2">
+                    <h2>Pilihan Sehat: Salad Sayur Segar & Vegetarian</h2>
+                    <p>Cari resep vegetarian, pedas, sarapan, atau gabungan beberapa kategori sekaligus dengan cepat.</p>
+                    <a th:href="@{/recipes}" class="btn btn-light">Cari Kategori</a>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg slide-3">
+                    <h2>Bagikan Kreasi Dapurmu ke Semua Orang</h2>
+                    <p>Unggah foto masakan terbaikmu lengkap dengan deskripsi singkat dan langkah memasak yang mudah diikuti.</p>
+                    <a th:href="@{/register}" class="btn btn-light">Gabung Sekarang</a>
+                </div>
+            </div>
+
+            <button type="button" class="slide-prev" id="prevSlide">&#10094;</button>
+            <button type="button" class="slide-next" id="nextSlide">&#10095;</button>
+        </div>
+
+        <div class="slideshow-dots">
+            <button type="button" class="dot active"></button>
+            <button type="button" class="dot"></button>
+            <button type="button" class="dot"></button>
+        </div>
+
+        <!-- Informasi Platform -->
+        <section class="section-block">
+            <h2 class="section-title">Fitur Utama DapurKita</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Publikasi Resep & Foto</h3>
+                    <p>Bagikan resep andalanmu lengkap dengan foto hidangan, ringkasan singkat, serta instruksi langkah demi langkah.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Pencarian Multi-Kategori</h3>
+                    <p>Temukan resep sesuai selera dengan pencarian kata kunci judul maupun kombinasi kategori seperti Pedas dan Vegetarian.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Kelola Koleksi Pribadi</h3>
+                    <p>Perbarui takaran bumbu, ganti foto masakan, atau atur daftar resep yang pernah kamu bagikan kapan saja.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us -->
+        <section class="section-block">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-box">
+                <p>
+                    <strong>DapurKita</strong> adalah platform web berbagi resep masakan berbasis komunitas yang dibangun untuk
+                    memudahkan siapa saja mendokumentasikan, menemukan, dan saling bertukar inspirasi memasak secara praktis.
+                </p>
+                <div class="team-list">
+                    <span class="team-badge">Bryan — Auth, DB & Homepage</span>
+                    <span class="team-badge">Ken — Admin & Statistik</span>
+                    <span class="team-badge">Abram — Manajemen Resep</span>
+                    <span class="team-badge">Clark — Pencarian & UI/UX</span>
+                </div>
+            </div>
+        </section>
     </div>
 
-    <script th:src="@{/js/auth-validation.js}"></script>
+    <footer>
+        &copy; 2026 DapurKita — Tugas Besar Pemrograman Berbasis Web
+    </footer>
+
+    <script th:src="@{/js/slideshow.js}"></script>
 </body>
 </html>
