@@ -3,6 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/ui.js}" defer></script>
     <title>Kelola pengguna</title>
 </head>
 <body>
@@ -38,7 +40,7 @@
             <td th:text="${orang.role}"></td>
             <td>
                 <span th:if="${orang.role == 'ADMIN'}">Dilindungi</span>
-                <!-- Buka rincian dulu supaya akun tidak terhapus karena salah klik -->
+                <!--membuka rincian dulu supaya akun tidak terhapus krn salah klik -->
                 <details th:if="${orang.role == 'USER'}">
                     <summary>Hapus</summary>
                     <form method="post" th:action="@{/admin/users/{id}/hapus(id=${orang.idusr})}">
@@ -52,7 +54,7 @@
         <tr th:if="${pengguna.isEmpty()}"><td colspan="4">Pengguna tidak ditemukan.</td></tr>
         </tbody>
     </table>
-    <!-- Pindah halaman tetap memakai pencarian dan urutan yang dipilih -->
+    <!--pindah halaman tetap memakai pencarian dan urutan yang dipilih-->
     <nav aria-label="Halaman daftar pengguna">
         <a th:if="${halaman > 1}" th:href="@{/admin/users(cari=${cari},urut=${urut},arah=${arah},halaman=${halaman - 1})}">Sebelumnya</a>
         <span th:text="|Halaman ${halaman} dari ${totalHalaman}|"></span>
