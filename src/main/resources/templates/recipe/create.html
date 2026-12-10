@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tamabah resep baru</title>
+    <title>Tambah resep baru</title>
 </head>
 <body>
     <main>
     <h1>Tambah Resep Baru</h1>
 
-    <form id="recipeForm" th:action="@{/recipes/create}" method="post" enctype="multipart/form-data">
+    <p class="alert alert-error" role="alert" th:if="${gagal}" th:text="${gagal}"></p>
+
+    <form id="recipeForm" th:action="@{/recipes/create}" method="post" enctype="multipart/form-data"
+          th:attr="data-batas-foto-dalam-byte=${batasFotoDalamByte}">
+        <input type="hidden" name="token" th:value="${session.tokenFormResep}">
 
         <!--Bagian Judul Resep-->
         <div>

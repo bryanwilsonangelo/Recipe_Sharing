@@ -8,16 +8,19 @@
     <p><a th:href="@{/recipes/{id}(id=${recipe['idrec']})}">&larr; Batal &amp; Kembali</a></p>
     <h1>Edit Resep</h1>
 
-    <p th:if="${error}" th:text="${error}" style="color: red; font-weight: bold;"></p>
+    <p class="alert alert-error" role="alert" th:if="${gagal}" th:text="${gagal}"></p>
 
-    <form th:action="@{/recipes/{id}/edit(id=${recipe['idrec']})}" method="post" enctype="multipart/form-data">
+    <form id="recipeForm" th:action="@{/recipes/{id}/edit(id=${recipe['idrec']})}" method="post" enctype="multipart/form-data"
+          th:attr="data-batas-foto-dalam-byte=${batasFotoDalamByte}">
+        <input type="hidden" name="token" th:value="${session.tokenFormResep}">
         <div>
             <label for="title">Judul Resep:</label><br>
-            <input type="text" id="title" name="title" th:value="${recipe['title']}" required>
+            <input type="text" id="title" name="title" maxlength="50" th:value="${recipe['title']}" required>
         </div>
 
         <br>
 
+        <!--edit bagian foto-->
         <div>
             <label>Foto Saat Ini:</label><br>
             <img th:if="${recipe['photo_path'] != null}"
@@ -26,10 +29,11 @@
                  style="width: 200px; height: auto;"><br>
             <label for="photo">Ganti Foto (opsional, JPG/PNG):</label><br>
             <input type="file" id="photo" name="photo" accept="image/jpeg,image/png">
+            <small id="photoError"></small>
         </div>
 
         <br>
-
+        <!--edit kategori-->
         <fieldset>
             <legend>Pilih Kategori (minimal 1)</legend>
             <div th:each="cat : ${categories}">
@@ -41,18 +45,19 @@
                     <span th:text="${cat['name']}">Nama Kategori</span>
                 </label>
             </div>
+            <small id="categoryError"></small>
         </fieldset>
 
         <br>
-
+        <!--edit deskripsi singkat-->
         <div>
             <label for="shortDescription">Deskripsi Singkat:</label><br>
-            <textarea id="shortDescription" name="shortDescription" rows="3" cols="50" required
+            <textarea id="shortDescription" name="shortDescription" rows="3" cols="50" maxlength="100" required
                       th:text="${recipe['short_description']}"></textarea>
         </div>
 
         <br>
-
+        <!--edit langkah pembuatan-->
         <div>
             <label for="instruction">Langkah Pembuatan:</label><br>
             <textarea id="instruction" name="instruction" rows="8" cols="50" required
@@ -63,5 +68,6 @@
         
         <button type="submit">Simpan Perubahan</button>
     </form>
+    <script th:src="@{/js/recipe-form.js}"></script>
 </body>
 </html>
