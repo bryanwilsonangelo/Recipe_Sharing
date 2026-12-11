@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html id="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daftar Resep</title>
+    <link rel="stylesheet" href="../../static/css/style.css" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="../../static/css/components.css" th:href="@{/css/components.css}">
+    <link rel="stylesheet" href="../../static/css/recipe-list.css" th:href="@{/css/recipe-list.css}">
+</head>
+<body>
+<main class="container">
+    <h1>Daftar Resep Masakan</h1>
+
+    <p class="alert alert-success" role="status" th:if="${success}" th:text="${success}"></p>
+    <p class="alert alert-error" role="alert" th:if="${error}" th:text="${error}"></p>
+
+    <p><a class="btn btn-primary" th:href="@{/recipes/create}">+ Tambah Resep Baru</a></p>
+    <hr>
+
+    <div class="empty-state" th:if="${#lists.isEmpty(recipes)}">
+        <p>Belum ada resep yang tersimpan.</p>
+    </div>
+
+    <div class="card-grid" th:unless="${#lists.isEmpty(recipes)}">
+        <article class="recipe-card" th:each="rec : ${recipes}">
+            <img th:if="${rec['photo_path'] != null}"
+                 th:src="@{'/' + ${rec['photo_path']}}"
+                 alt="Foto Resep">
+            <div class="recipe-card-body">
+                <h3 th:text="${rec['title']}">Judul Resep</h3>
+                <p><strong>Kategori:</strong> <span th:text="${rec['categories']}">Kategori</span></p>
+                <p class="recipe-desc" th:text="${rec['short_description']}">Deskripsi singkat</p>
+                <a th:href="@{/recipes/{id}(id=${rec['idrec']})}">Lihat Detail</a>
+            </div>
+        </article>
+    </div>
+</main>
+</body>
+</html>

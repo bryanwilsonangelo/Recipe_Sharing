@@ -15,11 +15,11 @@ INSERT INTO categories (name) VALUES
 
 -- 3. Dummy Data: 5 Resep
 INSERT INTO recipes (title, short_description, instruction, photo_path, idusr) VALUES
-('Nasi Goreng Gila', 'Nasi goreng pedas dengan topping sosis dan bakso melimpah.', '1. Tumis bawang putih dan cabai.\n2. Masukkan telur, sosis, dan bakso.\n3. Masukkan nasi dan kecap, aduk hingga matang.', 'uploads/nasgor.jpg', 3),
-('Salad Sayur Segar', 'Campuran selada, tomat ceri, dan timun dengan dressing wijen.', '1. Cuci bersih semua sayuran.\n2. Potong dadu tomat dan timun.\n3. Campurkan semua bahan dan siram saus wijen.', 'uploads/salad.jpg', 3),
-('Roti Bakar Coklat Keju', 'Menu sarapan praktis roti panggang isi coklat dan parutan keju.', '1. Olesi roti dengan mentega.\n2. Panggang di teflon hingga kecoklatan.\n3. Beri meses coklat dan keju parut.', 'uploads/rotibakar.jpg', 4),
-('Tahu Cabe Garam', 'Tahu goreng krispi ditumis dengan bawang putih dan cabai rawit.', '1. Potong dadu tahu dan baluri tepung.\n2. Goreng hingga garing.\n3. Tumis bawang putih, cabai, dan daun bawang, lalu masukkan tahu.', 'uploads/tahucabegaram.jpg', 4),
-('Es Teh Leci', 'Minuman teh manis dingin dengan tambahan buah leci segar.', '1. Seduh teh dengan air panas.\n2. Tambahkan gula sesuai selera.\n3. Masukkan es batu dan buah leci beserta sirupnya.', 'uploads/estehleci.jpg', 3);
+('Nasi Goreng Gila', 'Nasi goreng pedas dengan topping sosis dan bakso melimpah.', E'1. Tumis bawang putih dan cabai.\n2. Masukkan telur, sosis, dan bakso.\n3. Masukkan nasi dan kecap, aduk hingga matang.', 'uploads/nasgor.jpg', 3),
+('Salad Sayur Segar', 'Campuran selada, tomat ceri, dan timun dengan dressing wijen.', E'1. Cuci bersih semua sayuran.\n2. Potong dadu tomat dan timun.\n3. Campurkan semua bahan dan siram saus wijen.', 'uploads/salad.jpg', 3),
+('Roti Bakar Coklat Keju', 'Menu sarapan praktis roti panggang isi coklat dan parutan keju.', E'1. Olesi roti dengan mentega.\n2. Panggang di teflon hingga kecoklatan.\n3. Beri meses coklat dan keju parut.', 'uploads/rotibakar.jpg', 4),
+('Tahu Cabe Garam', 'Tahu goreng krispi ditumis dengan bawang putih dan cabai rawit.', E'1. Potong dadu tahu dan baluri tepung.\n2. Goreng hingga garing.\n3. Tumis bawang putih, cabai, dan daun bawang, lalu masukkan tahu.', 'uploads/tahucabegaram.jpg', 4),
+('Es Teh Leci', 'Minuman teh manis dingin dengan tambahan buah leci segar.', E'1. Seduh teh dengan air panas.\n2. Tambahkan gula sesuai selera.\n3. Masukkan es batu dan buah leci beserta sirupnya.', 'uploads/estehleci.jpg', 3);
 
 -- 4. Dummy Data: Relasi Resep & Kategori
 INSERT INTO recipes_categories (idrec, idcat) VALUES

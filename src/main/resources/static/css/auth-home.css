@@ -1,0 +1,331 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #d9534f;
+    color: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    list-style: none;
+}
+
+.navbar-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.navbar-links a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-nav-outline {
+    border: 1.5px solid #ffffff;
+}
+
+.user-greeting {
+    font-size: 0.9rem;
+    background-color: rgba(0, 0, 0, 0.15);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+}
+
+/* Container Umum */
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Slideshow Homepage */
+.slideshow-wrapper {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    background-color: #2c2c2c;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide.active {
+    display: block;
+    animation: fadeSlide 0.5s ease-in-out;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+.slide-bg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 2rem;
+}
+
+.slide-1 { background: linear-gradient(135deg, #c0392b, #e67e22); }
+.slide-2 { background: linear-gradient(135deg, #27ae60, #16a085); }
+.slide-3 { background: linear-gradient(135deg, #8e44ad, #2980b9); }
+
+.slide-bg h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.slide-bg p {
+    max-width: 650px;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.slide-prev, .slide-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    border: none;
+    padding: 0.8rem 1.1rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.slide-prev { left: 1rem; }
+.slide-next { right: 1rem; }
+
+.slide-prev:hover, .slide-next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.slideshow-dots {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin: 0 5px;
+    background-color: #ced4da;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+.dot.active {
+    background-color: #d9534f;
+}
+
+/* Info & About Us Section */
+.section-block {
+    margin-top: 3rem;
+}
+
+.section-title {
+    font-size: 1.7rem;
+    margin-bottom: 1.2rem;
+    color: #2c3e50;
+    border-left: 5px solid #d9534f;
+    padding-left: 0.75rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.feature-card {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.feature-card h3 {
+    color: #d9534f;
+    margin-bottom: 0.5rem;
+}
+
+.about-box {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.team-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.team-badge {
+    background-color: #f1f3f5;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #495057;
+}
+
+/* Buttons & Alerts */
+.btn {
+    display: inline-block;
+    padding: 0.65rem 1.4rem;
+    background-color: #d9534f;
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #c9302c;
+}
+
+.btn-light {
+    background-color: #ffffff;
+    color: #d9534f;
+}
+
+.btn-light:hover {
+    background-color: #f8f9fa;
+}
+
+.alert {
+    padding: 0.85rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+.alert-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+/* Auth Form Card */
+.auth-card {
+    max-width: 440px;
+    margin: 3rem auto;
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: #2c3e50;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1.5px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #d9534f;
+}
+
+.field-error {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    display: block;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
+}
+
+.auth-footer a {
+    color: #d9534f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    background-color: #212529;
+    color: #adb5bd;
+    font-size: 0.9rem;
+}

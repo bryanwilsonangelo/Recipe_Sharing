@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Daftar Resep', 'recipe-list.css')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container">
+  <div th:replace="~{fragments/layout :: notification}"></div>
+
+  <h1>Daftar Resep</h1>
+
+  <form class="filter-panel" method="get" th:action="@{/recipes}">
+    <div class="filter-row">
+      <div class="form-group grow">
+        <label for="q">Cari resep</label>
+        <input type="search" id="q" name="q" maxlength="100"
+               placeholder="Judul atau deskripsi..." th:value="${q}">
+      </div>
+      <div class="form-group">
+        <label for="sort">Urutkan</label>
+        <select id="sort" name="sort">
+          <option value="newest" th:selected="${sort == 'newest'}">Terbaru</option>
+          <option value="oldest" th:selected="${sort == 'oldest'}">Terlama</option>
+          <option value="title" th:selected="${sort == 'title'}">Judul (A-Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <fieldset class="category-filter">
+      <legend>Kategori (resep harus punya semua yang dipilih)</legend>
+      <label class="check" th:each="c : ${categories}">
+        <input type="checkbox" name="categoryIds"
+               th:value="${c.id()}" th:checked="${selectedIds.contains(c.id())}">
+        <span th:text="${c.name()}">Kategori</span>
+      </label>
+      <p class="muted" th:if="${categories.isEmpty()}">Belum ada kategori.</p>
+    </fieldset>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Terapkan</button>
+      <a class="btn btn-outline" th:href="@{/recipes}">Reset</a>
+    </div>
+  </form>
+
+  <p class="result-info">
+    Ditemukan <strong th:text="${total}">0</strong> resep
+    <span th:if="${totalPages > 1}">&middot; halaman <span th:text="${page}">1</span> dari <span th:text="${totalPages}">1</span></span>
+  </p>
+
+  <div class="card-grid" th:unless="${recipes.isEmpty()}">
+    <article class="recipe-card" th:each="r : ${recipes}">
+      <img th:if="${r.photoPath() != null and !r.photoPath().isBlank()}"
+           th:src="@{|/${r.photoPath()}|}" th:alt="${r.title()}" loading="lazy">
+      <div class="recipe-card-noimg"
+           th:unless="${r.photoPath() != null and !r.photoPath().isBlank()}">Tanpa foto</div>
+      <div class="recipe-card-body">
+        <h3>
+          <a th:href="@{/recipes/{id}(id=${r.id()})}" th:text="${r.title()}">Judul resep</a>
+        </h3>
+        <p class="recipe-desc" th:text="${r.description()}">Deskripsi singkat</p>
+        <div class="tags">
+          <span class="tag" th:each="c : ${r.categories()}" th:text="${c.name()}">kategori</span>
+        </div>
+        <p class="recipe-meta">
+          Oleh <span th:text="${r.authorName()}">Nama</span>
+          &middot; <span th:text="${#temporals.format(r.createdAt(), 'dd MMM yyyy')}">01 Jan 2026</span>
+        </p>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty-state" th:if="${recipes.isEmpty()}">
+    <h3>Tidak ada resep yang cocok</h3>
+    <p>Coba ubah kata kunci atau kurangi kategori yang dipilih.</p>
+    <a class="btn btn-outline" th:href="@{/recipes}">Tampilkan semua resep</a>
+  </div>
+
+  <nav class="pagination" aria-label="Navigasi halaman" th:if="${totalPages > 1}">
+    <a th:if="${page > 1}"
+       th:href="@{/recipes(q=${q},categoryIds=${selectedIds},sort=${sort},page=${page - 1})}">&laquo; Sebelumnya</a>
+    <span class="disabled" th:unless="${page > 1}">&laquo; Sebelumnya</span>
+
+    <a th:each="p : ${pageNumbers}"
+       th:href="@{/recipes(q=${q},categoryIds=${selectedIds},sort=${sort},page=${p})}"
+       th:text="${p}" th:classappend="${p == page} ? 'active'"
+       th:attr="aria-current=${p == page} ? 'page' : null">1</a>
+
+    <a th:if="${page < totalPages}"
+       th:href="@{/recipes(q=${q},categoryIds=${selectedIds},sort=${sort},page=${page + 1})}">Berikutnya &raquo;</a>
+    <span class="disabled" th:unless="${page < totalPages}">Berikutnya &raquo;</span>
+  </nav>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html id="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Resep</title>
+    <link rel="stylesheet" href="../../static/css/style.css" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="../../static/css/components.css" th:href="@{/css/components.css}">
+    <link rel="stylesheet" href="../../static/css/recipe-form.css" th:href="@{/css/recipe-form.css}">
+</head>
+<body>
+<main class="container recipe-form-page">
+    <p><a th:href="@{/recipes/{id}(id=${recipe['idrec']})}">&larr; Batal &amp; Kembali</a></p>
+    <h1>Edit Resep</h1>
+
+    <p class="alert alert-error" role="alert" th:if="${gagal}" th:text="${gagal}"></p>
+
+    <form id="recipeForm" class="card" th:action="@{/recipes/{id}/edit(id=${recipe['idrec']})}" method="post" enctype="multipart/form-data"
+          th:attr="data-batas-foto-dalam-byte=${batasFotoDalamByte}">
+        <input type="hidden" name="token" th:value="${session.tokenFormResep}">
+        <div class="form-group">
+            <label for="title">Judul Resep:</label>
+            <input type="text" id="title" name="title" maxlength="50" th:value="${recipe['title']}" required>
+        </div>
+
+        <!--edit bagian foto-->
+        <div class="form-group">
+            <label>Foto Saat Ini:</label><br>
+            <img th:if="${recipe['photo_path'] != null}"
+                 th:src="@{'/' + ${recipe['photo_path']}}"
+                 alt="Foto Resep"
+                 class="recipe-photo-preview">
+            <label for="photo">Ganti Foto (opsional, JPG/PNG):</label>
+            <input type="file" id="photo" name="photo" accept="image/jpeg,image/png">
+            <small id="photoError" class="form-error"></small>
+        </div>
+
+        <!--edit kategori-->
+        <fieldset>
+            <legend>Pilih Kategori (minimal 1)</legend>
+            <div th:each="cat : ${categories}">
+                <label class="check">
+                    <input type="checkbox"
+                           name="categoryIds"
+                           th:value="${cat['idcat']}"
+                           th:checked="${selectedCategories != null and selectedCategories.contains(cat['idcat'])}">
+                    <span th:text="${cat['name']}">Nama Kategori</span>
+                </label>
+            </div>
+            <small id="categoryError" class="form-error"></small>
+        </fieldset>
+
+        <!--edit deskripsi singkat-->
+        <div class="form-group">
+            <label for="shortDescription">Deskripsi Singkat:</label>
+            <textarea id="shortDescription" name="shortDescription" rows="3" cols="50" maxlength="100" required
+                      th:text="${recipe['short_description']}"></textarea>
+        </div>
+
+        <!--edit langkah pembuatan-->
+        <div class="form-group">
+            <label for="instruction">Langkah Pembuatan:</label>
+            <textarea id="instruction" name="instruction" rows="8" cols="50" required
+                      th:text="${recipe['instruction']}"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+    </form>
+</main>
+    <script th:src="@{/js/recipe-form.js}"></script>
+</body>
+</html>

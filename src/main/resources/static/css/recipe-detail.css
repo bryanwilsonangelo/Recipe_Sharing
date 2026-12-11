@@ -1,0 +1,19 @@
+/* Foto, tindakan, dan langkah pembuatan pada detail resep. */
+
+.recipe-detail-actions {
+  margin-bottom: var(--space-3);
+}
+
+.recipe-detail-photo {
+  width: min(100%, 400px);
+  height: auto;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius);
+}
+
+.recipe-instructions {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

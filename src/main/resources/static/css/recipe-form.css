@@ -1,0 +1,12 @@
+/* Form tambah dan edit resep memakai ukuran yang sama. */
+
+.recipe-form-page {
+  max-width: 760px;
+}
+
+.recipe-photo-preview {
+  width: 200px;
+  height: auto;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius);
+}
