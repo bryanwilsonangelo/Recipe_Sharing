@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
 
-<head th:fragment="head(title)">
+<head th:fragment="head(title, pageStyle)">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title th:text="${title} + ' | RecipeShare'">RecipeShare</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" href="../../static/css/style.css" th:href="@{/css/style.css}">
+  <link rel="stylesheet" href="../../static/css/components.css" th:href="@{/css/components.css}">
+  <link rel="stylesheet" href="../../static/css/layout.css" th:href="@{/css/layout.css}">
+  <link rel="stylesheet" th:href="@{/css/{file}(file=${pageStyle})}">
   <script th:src="@{/js/ui.js}" defer></script>
 </head>
 <body>

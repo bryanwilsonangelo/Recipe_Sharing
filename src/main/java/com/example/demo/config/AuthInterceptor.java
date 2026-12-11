@@ -31,7 +31,7 @@ public class AuthInterceptor implements HandlerInterceptor {
         }
 
         // 2. Halaman/aksi resep yang wajib login
-        if (uri.startsWith("/recipes/create") || uri.startsWith("/recipes/edit") || uri.startsWith("/recipes/delete")) {
+        if (uri.equals("/create") || uri.equals("/recipes/create") || uri.endsWith("/edit") || uri.endsWith("/delete")) {
             if (loggedInUser == null) {
                 response.sendRedirect("/login");
                 return false;

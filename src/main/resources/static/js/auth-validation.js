@@ -27,6 +27,9 @@ document.addEventListener("DOMContentLoaded", function () {
             if (password.length < 6) {
                 document.getElementById("passwordError").textContent = "Password minimal 6 karakter.";
                 isValid = false;
+            } else if (new TextEncoder().encode(password).length > 72) {
+                document.getElementById("passwordError").textContent = "Password maksimal 72 byte.";
+                isValid = false;
             }
 
             if (password !== confirmPassword) {
@@ -57,6 +60,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (password === "") {
                 document.getElementById("loginPasswordError").textContent = "Password wajib diisi.";
+                isValid = false;
+            } else if (new TextEncoder().encode(password).length > 72) {
+                document.getElementById("loginPasswordError").textContent = "Password maksimal 72 byte.";
                 isValid = false;
             }
 

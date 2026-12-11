@@ -1,5 +1,7 @@
 package com.example.demo.controller;
 
+import java.nio.charset.StandardCharsets;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
@@ -70,6 +72,13 @@ public class AuthController {
             return "auth/register";
         }
 
+        if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
+            model.addAttribute("error", "Password maksimal 72 byte.");
+            model.addAttribute("fullName", cleanFullName);
+            model.addAttribute("username", cleanUsername);
+            return "auth/register";
+        }
+
         if (!password.equals(confirmPassword)) {
             model.addAttribute("error", "Konfirmasi password tidak cocok.");
             model.addAttribute("fullName", cleanFullName);
@@ -114,7 +123,8 @@ public class AuthController {
 
         User user = authRepository.findByUsername(cleanUsername);
 
-        if (user == null || !passwordEncoder.matches(password, user.getPassword())) {
+        if (user == null || password.getBytes(StandardCharsets.UTF_8).length > 72
+                || !passwordEncoder.matches(password, user.getPassword())) {
             model.addAttribute("error", "Username atau password salah.");
             model.addAttribute("username", cleanUsername);
             return "auth/login";

@@ -2,34 +2,45 @@
 <html id="id" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${recipe['title']}">Detail Resep</title>
+    <link rel="stylesheet" href="../../static/css/style.css" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="../../static/css/components.css" th:href="@{/css/components.css}">
+    <link rel="stylesheet" href="../../static/css/recipe-detail.css" th:href="@{/css/recipe-detail.css}">
 </head>
 <body>
+<main class="container">
     <p><a th:href="@{/recipes}">&larr; Kembali ke Daftar Resep</a></p>
 
     <h1 th:text="${recipe['title']}">Judul Resep</h1>
+    <p class="alert alert-success" role="status" th:if="${sukses}" th:text="${sukses}"></p>
+    <p class="alert alert-error" role="alert" th:if="${gagal}" th:text="${gagal}"></p>
+
     <!--tombol edit / hapus-->
     <hr>
-    <div style="display: flex; gap: 10px; align-items: center;">
-        <a th:href="@{/recipes/{id}/edit(id=${recipe['idrec']})}">Edit Resep</a>
+    <div class="row recipe-detail-actions" th:if="${pemilik}">
+        <a class="btn btn-outline" th:href="@{/recipes/{id}/edit(id=${recipe['idrec']})}">Edit Resep</a>
 
         <form th:action="@{/recipes/{id}/delete(id=${recipe['idrec']})}" method="post"
               onsubmit="return confirm('Yakin ingin menghapus resep ini?');">
-            <button type="submit" style="color: red;">Hapus Resep</button>
+            <input type="hidden" name="token" th:value="${session.tokenFormResep}">
+            <button type="submit" class="btn btn-danger">Hapus Resep</button>
         </form>
     </div>
 
+    <!--Kategori berdasarkan dari database-->
     <p><strong>Kategori:</strong> <span th:text="${recipe['categories']}">Kategori</span></p>
 
     <img th:if="${recipe['photo_path'] != null}"
          th:src="@{'/' + ${recipe['photo_path']}}"
          alt="Foto Resep"
-         style="max-width: 400px; height: auto;">
+         class="recipe-detail-photo">
 
     <h3>Deskripsi Singkat</h3>
     <p th:text="${recipe['short_description']}">Deskripsi</p>
 
     <h3>Langkah Pembuatan</h3>
-    <pre th:text="${recipe['instruction']}" style="font-family: inherit; white-space: pre-wrap;">Instruksi</pre>
+    <pre class="recipe-instructions" th:text="${recipe['instruction']}">Instruksi</pre>
+</main>
 </body>
 </html>

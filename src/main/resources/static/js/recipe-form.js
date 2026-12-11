@@ -21,20 +21,28 @@ document.addEventListener("DOMContentLoaded", () => {
     //validasi tipe file foto (hanya jpg / png)
     if(photoInput){
         photoInput.addEventListener("change", () =>{
+            photoInput.setCustomValidity("");
             if (photoError) {
                 photoError.textContent = "";
             }
 
             const file = photoInput.files[0];
             if (file) {
-                const allowedTypes = ["image/jpg", "image/png"];
+                const allowedTypes = ["image/jpeg", "image/png"];
+                const batasFoto = Number(form?.dataset.batasFotoDalamByte);
+                let pesan = "";
                 if (!allowedTypes.includes(file.type)) {
+                    pesan = "Format foto tidak valid. Harap pilih file JPG/PNG.";
+                } else if (file.size > batasFoto) {
+                    pesan = "Ukuran foto melebihi batas upload.";
+                }
+                if (pesan) {
                     if (photoError) {
-                        photoError.textContent = "Format foto tidak valid. Harap pilih file JPG/PNG.";
+                        photoError.textContent = pesan;
                     } else{
-                        alert("Format foto tidak valid. Harap pilih file JPG/PNG.")
+                        alert(pesan);
                     }
-                    photoInput.value="";
+                    photoInput.setCustomValidity(pesan);
                 }
             }
         });
@@ -59,7 +67,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (descInput && descInput.value.trim() === "") {
                 alert("Deskripsi singkat tidak boleh dikosongkan atau hanya berisi spasi.")
-            } else if (titleInput && titleInput.value.length > 100) {
+                isValid = false;
+            } else if (descInput && descInput.value.length > 100) {
                 alert("Deskripsi singkat maksimal 100 karakter.");
                 isValid = false;
             }
@@ -77,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 } else{
                     alert("Pilih minimal satu kategori untuk resep ini.");
                 }
-                isValid = true;
+                isValid = false;
             }
 
             //jika ada yang gagal, form tidak bisa dikirim

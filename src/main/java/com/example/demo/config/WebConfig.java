@@ -1,7 +1,6 @@
 package com.example.demo.config;
 
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import com.example.demo.recipe.FileStorageService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
@@ -15,18 +14,20 @@ public class WebConfig implements WebMvcConfigurer {
     @Autowired
     private AuthInterceptor authInterceptor;
 
+    @Autowired
+    private FileStorageService fileStorage;
+
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor)
-                .addPathPatterns("/admin/**", "/recipes/create", "/recipes/edit/**", "/recipes/delete/**")
+                .addPathPatterns("/admin/**", "/create", "/recipes/create", "/recipes/*/edit", "/recipes/*/delete")
                 .excludePathPatterns("/", "/login", "/register", "/logout", "/recipes", "/css/**", "/js/**", "/images/**", "/uploads/**");
     }
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        Path uploadDir = Paths.get("uploads");
-        String uploadPath = uploadDir.toFile().getAbsolutePath();
+        String uploadPath = fileStorage.lokasiUpload().toUri().toString();
         registry.addResourceHandler("/uploads/**")
-                .addResourceLocations("file:" + uploadPath + "/");
+                .addResourceLocations(uploadPath.endsWith("/") ? uploadPath : uploadPath + "/");
     }
 }

@@ -1,0 +1,230 @@
+/* Tombol, form, pagination, notifikasi, dan modal. */
+
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.btn-outline:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+.btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #991b1b;
+  color: #fff;
+}
+.btn-sm {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.9rem;
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.form-group {
+  margin-bottom: var(--space-3);
+}
+.form-group.grow {
+  flex: 1 1 240px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+input[type="text"],
+input[type="search"],
+input[type="password"],
+input[type="email"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.form-error {
+  display: block;
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  min-height: 1.2em;
+  margin-top: var(--space-1);
+}
+.form-hint {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+.char-counter {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.char-counter.over {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+input.invalid,
+textarea.invalid,
+select.invalid {
+  border-color: var(--color-danger);
+}
+fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  margin: 0 0 var(--space-3);
+  background: var(--color-surface);
+}
+legend {
+  font-weight: 600;
+  padding: 0 var(--space-2);
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: normal;
+  margin: 0 var(--space-3) var(--space-2) 0;
+  cursor: pointer;
+}
+.check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-primary);
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+.pagination a,
+.pagination span {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  text-decoration: none;
+  color: var(--color-text);
+}
+.pagination a:hover {
+  background: var(--color-primary-soft);
+}
+.pagination a.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+.pagination .disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  margin-bottom: var(--space-3);
+  border: 1px solid transparent;
+}
+.alert-success,
+.alert[role="status"] {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  border-color: #86efac;
+}
+.alert-error,
+.alert[role="alert"] {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  border-color: #fca5a5;
+}
+.alert-close {
+  background: none;
+  border: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
